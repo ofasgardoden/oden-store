@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2 · Prompting Mastery — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="m3-tools.html">Next: Tools →</a>
+  </div>
+
+  <div class="kicker">Module 2 of 7</div>
+  <h1>Prompting Mastery</h1>
+  <p class="sub">Prompting is not magic words — it's delegation. Everything here is just good management practice, applied to a tireless employee with infinite patience and no shame.</p>
+
+  <h2>The anatomy of a strong prompt</h2>
+  <p>Most weak prompts are weak for the same reason weak work orders are weak: they under-specify. A strong prompt covers five slots, and you can internalize them once and reuse forever:</p>
+  <pre><code>[ROLE]      You are a senior financial analyst reviewing a business for acquisition.
+[TASK]      Identify the top 3 risks in the memo below and rank them by severity.
+[CONTEXT]   (paste the memo here)
+[FORMAT]    Markdown table: Risk | Severity (1-5) | Why | What would change my mind
+[CONSTRAINTS] Only use information in the memo. If the memo lacks data for a risk, say "memo is silent" instead of guessing.</code></pre>
+  <p>Role steers vocabulary and depth. Task gives one clear job. Context is your material. Format makes output usable downstream. Constraints — the slot everyone skips — are where reliability comes from, especially <span class="f">"only use the provided material"</span> and <span class="f">"say when you don't know."</span></p>
+
+  <h2>Show, don't tell</h2>
+  <p>Descriptions are weaker than examples. If you want product descriptions in a certain voice, don't describe the voice — paste two examples of it and say "match this style." Models are extraordinary pattern-matchers; few-shot examples exploit that directly. Two good examples beat a paragraph of adjectives, for everything from tone to output format to code style.</p>
+
+  <h2>Iterate like an editor, not a genie</h2>
+  <p>The single biggest behavior shift for new users: stop rewriting the whole prompt from scratch. Treat the first output as a draft from a competent junior, and direct it:</p>
+  <ul>
+    <li>"Good structure. Tighten the intro to two sentences."</li>
+    <li>"Second section is generic — replace with specifics from the source."</li>
+    <li>"Make it punchier. Cut every sentence that could appear in any article on this topic."</li>
+  </ul>
+  <p>Three rounds of targeted feedback routinely beat any single "perfect" prompt. This is also cheaper cognitively: you react instead of compose.</p>
+
+  <h2>Make it think</h2>
+  <p>For anything with steps — analysis, math, tradeoffs, debugging — you want visible reasoning, not just an answer:</p>
+  <ul>
+    <li>"Work through this step by step before giving your final answer."</li>
+    <li>"List the options, evaluate each against the criteria, then recommend."</li>
+    <li>Reasoning-mode models do this automatically (Module 1) — for hard problems, use them.</li>
+  </ul>
+  <p>A wrong answer with reasoning shown is debuggable. A wrong answer with confidence is just wrong.</p>
+
+  <h2>Decompose into pipelines</h2>
+  <p>"Write me a business plan" produces mush. A pipeline produces work:</p>
+  <ol>
+    <li><strong>Interview</strong> — "Ask me the 5 questions whose answers you most need to draft this well." (One of the most underused prompts in existence.)</li>
+    <li><strong>Outline</strong> — "Propose an outline with a one-line summary per section."</li>
+    <li><strong>Draft</strong> — one section at a time, with your feedback between each.</li>
+    <li><strong>Critique</strong> — "You're a skeptical investor. Attack this draft. List the 5 weakest claims."</li>
+    <li><strong>Revise</strong> — fix what survived the attack.</li>
+  </ol>
+  <p>Each stage is small, checkable, and cheap to redo. This is the difference between AI output that needs an hour of cleanup and AI output that ships.</p>
+
+  <h2>Structured outputs for reliability</h2>
+  <p>Free-form prose is for humans. When output feeds anything else — a spreadsheet, a script, another AI step — demand structure:</p>
+  <pre><code>Return ONLY valid JSON matching:
+{"risk": string, "severity": 1-5, "evidence": string}
+No prose before or after. If the memo is silent on a risk, use severity 1 and evidence "not addressed".</code></pre>
+  <p>Markdown tables are the middle ground: scannable for humans, parseable by scripts. The discipline of deciding the format <em>before</em> asking also forces you to decide what you actually want — half of prompt engineering is just thinking first.</p>
+
+  <h2>Meta-prompting</h2>
+  <p>The model is also the best prompt-improvement tool available:</p>
+  <ul>
+    <li>"Here's my prompt and its output. What's my prompt missing? Rewrite it."</li>
+    <li>"You are a prompt engineer. Turn this vague request into a structured prompt with role, task, format, and constraints."</li>
+  </ul>
+  <p>Use it when results feel consistently mediocre — the diagnosis is usually a missing slot, and the model finds its own gaps better than you'd guess.</p>
+
+  <h2>Anti-patterns</h2>
+  <ul>
+    <li><strong>The kitchen sink</strong> — ten requests in one prompt. Each gets 10% of the attention. Split them.</li>
+    <li><strong>Politeness theater</strong> — long please/threat rituals. Spend the words on specification instead.</li>
+    <li><strong>First-answer acceptance</strong> — the first output is a draft, never a deliverable.</li>
+    <li><strong>Negation-only guidance</strong> — "don't be boring" is weaker than "use concrete verbs, no abstract nouns, sentences under 15 words." Say what TO do.</li>
+    <li><strong>Assuming memory</strong> — new chat = new employee. Keep a "context block" (project, audience, voice, constraints) you paste at the top of every fresh session.</li>
+  </ul>
+
+  <h2>Patterns that consistently earn their keep</h2>
+  <table>
+    <tr><th>Pattern</th><th>Skeleton</th><th>Use for</th></tr>
+    <tr><td>Interviewer</td><td>"Ask me the questions you need to do this well, one at a time."</td><td>Anything about your own situation</td></tr>
+    <tr><td>Skeptic</td><td>"Attack this plan. Strongest objections first."</td><td>Plans, pitches, decisions</td></tr>
+    <tr><td>Rubric grading</td><td>"Grade this against: clarity, evidence, actionability (1-5 each) with reasons."</td><td>Quality control on drafts</td></tr>
+    <tr><td>Audience shift</td><td>"Rewrite for a smart 12-year-old / a CFO / a lawyer."</td><td>Clarification, repurposing</td></tr>
+    <tr><td>Steelmanned both sides</td><td>"Best case for A, best case for B, then your call."</td><td>Decisions with tradeoffs</td></tr>
+    <tr><td>Explain-then-quiz</td><td>"Explain X at three levels, then quiz me on it."</td><td>Learning anything</td></tr>
+    <tr><td>Output-first</td><td>"End with the 3 actions I should take tomorrow morning."</td><td>Anything that must become behavior</td></tr>
+  </table>
+  <p>The full Prompt Library (25+ templates) is linked in the course footer — take it, copy it, adapt it.</p>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>Five slots: role, task, context, format, constraints. Constraints buy reliability.</li>
+      <li>Two examples beat a paragraph of adjectives.</li>
+      <li>Iterate like an editor; three rounds beat one "perfect" prompt.</li>
+      <li>Pipeline beats monolith: interview → outline → draft → critique → revise.</li>
+      <li>Structured output (JSON/table) whenever anything downstream reads it.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Before/after</h3>
+    <p>Take a real prompt you've used recently. Rewrite it with the five slots, including one hard constraint. Run both. Note the difference in usability of the output. Keep the winner as your template.</p>
+  </div>
+  <div class="exercise">
+    <h3>Exercise 2 — Run the pipeline</h3>
+    <p>Pick a real document you need to write. Run the full 5-stage pipeline from this module, including the skeptic stage. Notice how much of the "AI wrote something generic" feeling disappears when the critique pass runs.</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="m1-foundations.html"><small>Back</small> Module 1 · Foundations</a>
+    <a class="next" href="m3-tools.html"><small>Next</small> Module 3 · The Tool Landscape</a>
+  </div>
+  <footer>The AI Academy · Module 2 · <a href="index.html">Course Home</a> · <a href="prompt-library.html">Prompt Library</a></footer>
+</main>
+</body>
+</html>

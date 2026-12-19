@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="prompt-library.html">← Prompt Library</a>
+  </div>
+
+  <div class="kicker">Reference · v1.0</div>
+  <h1>Glossary</h1>
+  <p class="sub">Every term in this course, in plain English. New terms arrive with Radar updates — marked with the date they entered.</p>
+
+  <h2>The core</h2>
+  <dl>
+    <dt>LLM (large language model)</dt><dd>A neural network trained to predict the next token in text; at scale, this produces the general capabilities you use. Module 1.</dd>
+    <dt>Token</dt><dd>The chunk of text models read and write — roughly ¾ of an English word. Pricing and context limits are counted in tokens.</dd>
+    <dt>Context window</dt><dd>Everything the model can "see" in one conversation — your prompts, its replies, pasted documents. Content outside it effectively stops existing for the model.</dd>
+    <dt>Temperature</dt><dd>Sampling randomness dial. Low = consistent and safe; high = varied and adventurous. Module 1.</dd>
+    <dt>Pre-training / fine-tuning / RLHF</dt><dd>The three training stages: raw capability, assistant behavior, human-preference alignment.</dd>
+    <dt>Hallucination</dt><dd>Fluent, plausible, false output — the model generating "likely" where "true" was needed. Mitigate with grounding and verification, Module 1.</dd>
+    <dt>Grounding</dt><dd>Pasting source material into context and instructing the model to use only it. The single highest-reliability habit in this course.</dd>
+  </dl>
+
+  <h2>Capabilities &amp; modes</h2>
+  <dl>
+    <dt>Reasoning model / mode</dt><dd>Models that generate long private chains of thought before answering — better on multi-step problems, slower and often pricier.</dd>
+    <dt>Multimodal</dt><dd>Handles images, audio, and/or video as input or output, not just text.</dd>
+    <dt>Tool use / function calling</dt><dd>The model emits a structured request (search, calculate, fetch) that your code executes and returns — the loop under all agents.</dd>
+    <dt>Code execution</dt><dd>Model writes and runs real code in a sandbox instead of guessing — the fix for weak arithmetic.</dd>
+    <dt>Web search integration</dt><dd>Tool-level search that injects fresh sources into context, past the training cutoff.</dd>
+    <dt>RAG (retrieval-augmented generation)</dt><dd>Automating grounding: retrieve relevant documents from a store, paste them in, answer from them only.</dd>
+    <dt>Agentic / agent</dt><dd>A model in a loop with tools, triggers, standing instructions, and memory — Module 6.</dd>
+  </dl>
+
+  <h2>Evaluation</h2>
+  <dl>
+    <dt>Benchmark / eval</dt><dd>A standardized test of model capability. Good for tiers, gameable in the details — Module 7.</dd>
+    <dt>Benchmark contamination</dt><dd>Test data leaking into training data, inflating scores.</dd>
+    <dt>Arena (human preference voting)</dt><dd>Anonymous side-by-side model comparisons voted by humans; captures "feels better," inherits voter bias.</dd>
+    <dt>Personal eval</dt><dd>Your own fixed set of ~20 real tasks, re-run on demand. The only benchmark that pays. Module 7.</dd>
+    <dt>Base rate</dt><dd>What happens without the claimed improvement — the denominator that makes success rates meaningful.</dd>
+  </dl>
+
+  <h2>Infrastructure</h2>
+  <dl>
+    <dt>API</dt><dd>Programmatic access to a model — you pay per token, you build the product around it.</dd>
+    <dt>Open-weight model</dt><dd>A model whose parameters you can download and run yourself (Llama, Qwen, Mistral, GLM variants…).</dd>
+    <dt>Local model</dt><dd>Open-weight model running on your hardware via Ollama/LM Studio — private, free at runtime, weaker than frontier.</dd>
+    <dt>Frontier model</dt><dd>The strongest models available at a given moment; the frontier moves constantly.</dd>
+    <dt>Parameter count (7B, 30B, 70B…)</dt><dd>Model size in billions of parameters; rough capability/requirements proxy. Bigger needs more RAM/VRAM.</dd>
+    <dt>Quantization</dt><dd>Shrinking models to run on less hardware at modest quality cost.</dd>
+    <dt>MCP (Model Context Protocol)</dt><dd>An open standard for connecting tools to AI assistants — plug-and-play agent parts. Module 6.</dd>
+    <dt>Cron / scheduler</dt><dd>What fires your agent on a schedule instead of on demand.</dd>
+    <dt>Idempotency</dt><dd>Safe re-running: the job re-executed after a crash won't double-send or double-charge. Module 6's reliability spine.</dd>
+  </dl>
+
+  <h2>Products &amp; ecosystem</h2>
+  <dl>
+    <dt>Wrapper</dt><dd>A thin product on top of someone else's model with little added value. Most new tools you'll evaluate are these — Module 3's test filters them.</dd>
+    <dt>Copilot-style integration</dt><dd>AI embedded in the tool you already use (editor, spreadsheet, IDE) rather than a separate chat.</dd>
+    <dt>Prompt library</dt><dd>Your personal collection of proven prompts, like this course's — the asset that compounds. Module 2.</dd>
+    <dt>Context block</dt><dd>Your standing preamble (role, projects, voice, constraints) pasted into fresh sessions. Module 4.</dd>
+    <dt>Swarm / multi-agent system</dt><dd>Specialist agents with narrow charters coordinated by an orchestrator. Module 6.</dd>
+    <dt>Cost routing</dt><dd>Sending routine work to cheap/local models and reserving frontier models for hard steps — how 24/7 agents stay affordable.</dd>
+    <dt>Human-in-the-loop</dt><dd>Irreversible actions queue for your approval; everything else runs automatically.</dd>
+    <dt>AI Radar</dt><dd>Your weekly bulletin: what shipped, what it costs, what it changes, one takeaway — generated by the agent that maintains this course.</dd>
+  </dl>
+
+  <div class="pager">
+    <a class="prev" href="prompt-library.html"><small>Back</small> Prompt Library</a>
+    <a class="next" href="index.html"><small>Finish</small> Course Home</a>
+  </div>
+  <footer>The AI Academy · Glossary · <a href="index.html">Course Home</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · The Tool Landscape — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="m4-productivity.html">Next: Productivity →</a>
+  </div>
+
+  <div class="kicker">Module 3 of 7</div>
+  <h1>The Tool Landscape</h1>
+  <p class="sub">The map of every category that matters, what's actually worth paying for, and the evaluation habit that makes you tool-change-proof.</p>
+
+  <h2>The map</h2>
+  <table>
+    <tr><th>Category</th><th>What it does</th><th>Representative tools</th><th>Pay when…</th></tr>
+    <tr><td><strong>Chat assistants</strong></td><td>General reasoning, writing, analysis</td><td>ChatGPT, Claude, Gemini, Grok, DeepSeek</td><td>You use it daily and hit free limits</td></tr>
+    <tr><td><strong>Coding</strong></td><td>Code generation, review, debugging in editors</td><td>Copilot, Cursor, Claude Code, GLM coding plans, Aider</td><td>You write code professionally</td></tr>
+    <tr><td><strong>Image</strong></td><td>Generation, editing, upscaling</td><td>Midjourney, DALL·E, Ideogram, Flux, Firefly</td><td>Branded/marketing output volume</td></tr>
+    <tr><td><strong>Video</strong></td><td>Text/image → video clips</td><td>Runway, Kling, Veo, Sora, Pika</td><td>Production content for a channel or product</td></tr>
+    <tr><td><strong>Voice</strong></td><td>TTS, cloning, dubbing</td><td>ElevenLabs, OpenAI TTS, PlayHT</td><td>Narration/audiobook volume</td></tr>
+    <tr><td><strong>Local</strong></td><td>Open-weight models on your hardware</td><td>Ollama, LM Studio, llama.cpp</td><td>Privacy, volume, or always-on agents</td></tr>
+    <tr><td><strong>Agent platforms</strong></td><td>Scheduled/tool-using persistent AI</td><td>OpenClaw, custom scripts + APIs</td><td>You're automating multi-step work (Module 6)</td></tr>
+    <tr><td><strong>Specialists</strong></td><td>One job done deeply</td><td>Perplexity (research), notebook apps, transcription</td><td>The job is weekly and core to your work</td></tr>
+  </table>
+  <p><em>Representative, not exhaustive — and shifting constantly, which is exactly why the evaluation skill below matters more than any specific name in this table. The Radar tells you when the map itself changes.</em></p>
+
+  <h2>The free-vs-paid math</h2>
+  <p>Almost every category has a credible free tier in 2026. The honest decision rule:</p>
+  <ol>
+    <li><strong>Time saved per week × your hourly value vs. monthly cost.</strong> A $20/mo chat subscription pays for itself if it saves you 15 minutes a week at $80/hour. This arithmetic is boring and decisive.</li>
+    <li><strong>Volume is what actually costs.</strong> Casual image generation is free; 200 branded images a month is a subscription. Casual chat is free; daily heavy use hits limits.</li>
+    <li><strong>Overlap is the silent killer.</strong> Two tools doing the same job is a subscription paying for nothing. Audit quarterly (exercise below).</li>
+  </ol>
+
+  <h2>The 10-minute new-tool test</h2>
+  <p>New AI tools launch weekly; most are wrappers. Before signing up for anything, run this:</p>
+  <ol>
+    <li><strong>One minute — what's the model?</strong> If it doesn't say which underlying model or approach it uses, assume a wrapper with a markup.</li>
+    <li><strong>Two minutes — run your killer task.</strong> Every tool you evaluate gets the same hard, representative task — the thing you'd actually use it for. Not their demo; <em>your</em> work.</li>
+    <li><strong>Two minutes — compare to your incumbent.</strong> Same task in your current tool. Is the new one clearly better, or just new?</li>
+    <li><strong>Two minutes — check the exit.</strong> Export your data, delete your account. If the tool holds your work hostage, it's holding your business hostage.</li>
+    <li><strong>Three minutes — price reality.</strong> Free tier limits, per-generation costs, cancellation friction.</li>
+  </ol>
+  <p>Most tools die at step 3. This habit is worth more than any tool recommendation anyone can give you — it makes you immune to both hype and FOMO.</p>
+
+  <h2>Composing tools: the content pipeline</h2>
+  <p>Real productions combine categories. A complete short-video production line:</p>
+  <ol>
+    <li><strong>Chat</strong> — research the topic, script the video, write the description</li>
+    <li><strong>Image</strong> — thumbnail concepts, style frames, image-to-video seeds</li>
+    <li><strong>Video</strong> — animate the frames (image-to-video is more controllable than text-to-video)</li>
+    <li><strong>Voice</strong> — narration from the script</li>
+    <li><strong>Edit</strong> — assemble; caption; publish</li>
+  </ol>
+  <p>The lesson generalizes: <strong>chat is the control plane</strong> — it writes the inputs every other tool consumes. Master Module 2 and every category gets more useful at once.</p>
+
+  <h2>Local models in practice</h2>
+  <ul>
+    <li><strong>Hardware reality:</strong> 7–8B models run comfortably on 16GB RAM; 30B wants 32GB or a 24GB GPU; 70B+ wants serious VRAM. Macs with unified memory punch above their weight.</li>
+    <li><strong>Where local wins:</strong> private documents, bulk classification/extraction jobs, always-on agents where API costs would compound, and zero-latency iteration.</li>
+    <li><strong>Where cloud wins:</strong> frontier reasoning, long context, anything multimodal at the top end.</li>
+  </ul>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>The map has ~8 categories; the chat assistant is the control plane for all of them.</li>
+      <li>Pay when time-saved×value exceeds cost; volume is what costs.</li>
+      <li>The 10-minute test — same killer task, compared to incumbent — filters 90% of new tools.</li>
+      <li>Overlap is the silent budget killer. Audit quarterly.</li>
+      <li>Local for privacy/volume/agents; cloud for frontier capability.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise — The subscription audit</h3>
+    <p>List every AI tool you pay for. For each: (a) last time you actually used it, (b) free alternative for your real usage, (c) time-saved×value vs. cost. Kill or downgrade everything that fails. Most people find 20–40% savings in the first pass. (Yes, including tools this course's publisher sells you — hold everyone to the same math.)</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="m2-prompting.html"><small>Back</small> Module 2 · Prompting</a>
+    <a class="next" href="m4-productivity.html"><small>Next</small> Module 4 · Productivity Systems</a>
+  </div>
+  <footer>The AI Academy · Module 3 · <a href="index.html">Course Home</a> · <a href="prompt-library.html">Prompt Library</a></footer>
+</main>
+</body>
+</html>

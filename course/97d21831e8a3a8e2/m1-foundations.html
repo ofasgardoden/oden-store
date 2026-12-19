@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 · AI Foundations — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="m2-prompting.html">Next: Prompting →</a>
+  </div>
+
+  <div class="kicker">Module 1 of 7</div>
+  <h1>AI Foundations</h1>
+  <p class="sub">What these systems actually are — because you can't use a tool well if your mental model of it is wrong.</p>
+
+  <h2>What a large language model actually does</h2>
+  <p>An LLM is, at its core, a next-token predictor trained on enormous amounts of text. Given a sequence, it estimates a probability distribution over what comes next and samples from it. That's it. Everything you'll ever see it do — write code, argue philosophy, summarize a contract — is that single mechanism run over and over.</p>
+  <p>The reason this humble mechanism produces something that <em>feels</em> like intelligence: predicting text well requires modeling the processes that produced it. To continue a physics argument, you need something that functions like physics knowledge. To continue a debugging session, you need something that functions like a mental model of the code. Scale that up and you get systems that pass professional exams and write working software.</p>
+  <p>But hold both truths at once: it is genuinely powerful, <em>and</em> it has no concept of "true" built in — only "likely." That single fact explains most of what follows.</p>
+
+  <h2>The three training stages</h2>
+  <table>
+    <tr><th>Stage</th><th>What happens</th><th>What it gives you</th></tr>
+    <tr><td><strong>Pre-training</strong></td><td>The model learns to predict text across trillions of words of books, web, code</td><td>Raw capability: knowledge, language, reasoning patterns</td></tr>
+    <tr><td><strong>Fine-tuning</strong></td><td>Trained further on curated examples of helpful assistant behavior</td><td>The assistant persona — following instructions, refusing harm</td></tr>
+    <tr><td><strong>RLHF / alignment</strong></td><td>Human feedback trains it toward preferred answers</td><td>Helpfulness, hedging, the "assistant voice"</td></tr>
+  </table>
+  <p>Practical takeaway: pre-training is why it knows things; fine-tuning is why it acts like an assistant instead of autocomplete. When a model refuses something reasonable or hedges annoyingly, that's usually the alignment layer — you can often ask for a different framing to get past it.</p>
+
+  <h2>Tokens and context windows</h2>
+  <p>Models read and write in <strong>tokens</strong> — chunks of text, roughly ¾ of a word in English. "Understanding" costs tokens: everything you paste and everything it replies lives in a single <strong>context window</strong>, typically 100K–1M+ tokens on modern models. When the window fills, older content falls out of view.</p>
+  <ul>
+    <li><strong>Why long conversations degrade:</strong> the model literally loses sight of the beginning. Restarting with a condensed summary is not a workaround — it's the correct engineering move.</li>
+    <li><strong>Why big context isn't free:</strong> models pay less attention to the middle of huge contexts ("lost in the middle"). For critical documents, put key instructions at the start and repeat them at the end.</li>
+    <li><strong>Practical budget:</strong> a 30-page contract ≈ 15K tokens; a full book ≈ 100–150K. Know your model's window and you'll never wonder why it "forgot."</li>
+  </ul>
+
+  <h2>Temperature and sampling</h2>
+  <p>Each reply samples from the probability distribution. <strong>Temperature</strong> controls how adventurous that sampling is: near 0 → the most likely words every time (good for code, extraction, analysis); higher → more variety (good for brainstorming, copy, naming). If a model gives you four boring options, raise the temperature or ask it to "avoid the obvious answers." If it hallucinates function names in code, lower it.</p>
+
+  <h2>What LLMs are genuinely good at</h2>
+  <ul>
+    <li><strong>Synthesis</strong> — merging 50 pages into 1 page of what matters</li>
+    <li><strong>Transformation</strong> — translating tone, format, language, level</li>
+    <li><strong>Drafting</strong> — first versions of anything: emails, specs, posts, code</li>
+    <li><strong>Pattern analysis</strong> — "what's structurally wrong with this?"</li>
+    <li><strong>Explaining</strong> — any topic, any level, on demand, with infinite patience</li>
+    <li><strong>Code</strong> — writing, reviewing, debugging, translating between languages</li>
+    <li><strong>Ideation</strong> — volume and variety of options on demand</li>
+  </ul>
+
+  <h2>What they're genuinely bad at</h2>
+  <ul>
+    <li><strong>Facts from memory</strong> — dates, citations, statistics, niche names. It generates <em>plausible</em>, not <em>verified</em>. This is the #1 beginner trap.</li>
+    <li><strong>Arithmetic</strong> — token-by-token generation, not calculation. Modern models route around this with tool use, but raw long math is unreliable.</li>
+    <li><strong>Recency</strong> — training data has a cutoff. Anything after it is unknown unless the tool has web search.</li>
+    <li><strong>Counting and spatial tasks</strong> — letters in words, layout of shapes. It reads, it doesn't see.</li>
+    <li><strong>Knowing what it doesn't know</strong> — a model will fluently describe a library that never existed. Fluency ≠ truth.</li>
+  </ul>
+
+  <h2>Hallucination: the honest explanation</h2>
+  <p>A hallucination is the model doing its job — generating likely continuations — in a place where likelihood isn't enough. Asked for a citation, it produces something that <em>looks</em> like a citation because that's what real citations look like. It is not lying; there is no intent. This is why the professional pattern is:</p>
+  <ol>
+    <li><strong>Generate</strong> — let the AI draft freely</li>
+    <li><strong>Verify</strong> — you check any claim that carries consequences (facts, numbers, names, citations)</li>
+    <li><strong>Ground</strong> — when accuracy matters, paste the source material in and ask the model to work <em>only</em> from it</li>
+  </ol>
+  <p>Grounding is the highest-leverage habit in this entire course: an LLM with the document in context is a different, vastly more reliable tool than an LLM recalling from memory.</p>
+
+  <h2>Reasoning models</h2>
+  <p>Recent frontier models add an explicit <strong>reasoning mode</strong>: before answering, they generate long private chains of thought, exploring and checking. This dramatically improves hard problems — multi-step math, proofs, gnarly debugging, strategy — at the cost of speed and (often) price. Rule of thumb: <em>recall questions</em> (draft this email) → standard mode; <em>multi-step problems</em> (why is this code wrong, what's the best architecture) → reasoning mode. If an answer matters, and the problem has more than two moving parts, think longer.</p>
+
+  <h2>Local models</h2>
+  <p>Open-weight models (Llama, Qwen, Mistral, GLM variants) run on your own hardware via tools like Ollama or LM Studio. They trail the frontier on raw capability but are free, private, and always-on — and for many real jobs (classification, extraction, summarizing your own notes), a 7–30B local model is plenty. The decision framework: <strong>privacy or volume → local; frontier capability → cloud.</strong> Module 6 turns this into a full cost model.</p>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>LLMs predict likely text — power and unreliability come from the same root.</li>
+      <li>Everything lives in a finite context window; manage it like a budget.</li>
+      <li>Fluency ≠ truth. Generate → verify → ground.</li>
+      <li>Paste the source material in. Grounding beats memory, every time.</li>
+      <li>Standard mode for recall, reasoning mode for multi-step problems.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Capability probe</h3>
+    <p>Pick one AI tool you can access. Ask it three things: (a) summarize your longest recent email thread, (b) draft a reply, (c) state one specific fact it couldn't know from training (something from this week). Note which answers you'd trust verbatim, and why. You've just mapped the generate/verify boundary for your own work.</p>
+  </div>
+  <div class="exercise">
+    <h3>Exercise 2 — Catch a hallucination</h3>
+    <p>Ask your AI for "three peer-reviewed papers on [topic you actually know]" with authors and years. Check them. Note the pattern of what's real vs. invented. This isn't a failure — it's calibration. Professionals aren't the ones who never see hallucinations; they're the ones who expect them where they live.</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="index.html"><small>Back</small> Course Home</a>
+    <a class="next" href="m2-prompting.html"><small>Next</small> Module 2 · Prompting Mastery</a>
+  </div>
+  <footer>The AI Academy · Module 1 · <a href="index.html">Course Home</a></footer>
+</main>
+</body>
+</html>

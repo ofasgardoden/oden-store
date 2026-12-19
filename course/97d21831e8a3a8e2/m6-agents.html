@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Agents &amp; Automation — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="m7-current.html">Next: Staying Current →</a>
+  </div>
+
+  <div class="kicker">Module 6 of 7</div>
+  <h1>Agents &amp; Automation</h1>
+  <p class="sub">From "I chat with AI" to "AI works for me while I sleep." This course is itself the worked example — the weekly Radar that updates it is exactly the system this module builds.</p>
+
+  <h2>What actually changes from chat to agent</h2>
+  <p>A chat session is you prompting, the model answering, nothing persisting. An <strong>agent</strong> adds four things:</p>
+  <table>
+    <tr><th>Component</th><th>What it adds</th><th>Example</th></tr>
+    <tr><td><strong>Triggers</strong></td><td>Runs without you (schedule, event, email arrival)</td><td>Every Saturday 05:00</td></tr>
+    <tr><td><strong>Tools</strong></td><td>Acting beyond text: search, files, email, git, APIs</td><td>Web search, send mail, push to a repo</td></tr>
+    <tr><td><strong>Standing instructions</strong></td><td>A charter that outlives any single conversation</td><td>"Always cite sources; never speculate"</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Notes that persist between runs</td><td>What worked, subscriber list, past bulletins</td></tr>
+  </table>
+  <p>That's the whole secret. Everything marketed as "AI workforce" is those four parts with varying polish.</p>
+
+  <h2>Level 1 — The scheduled prompt (an afternoon)</h2>
+  <p>The smallest useful agent is a cron job plus an LLM call:</p>
+  <ol>
+    <li>A scheduler fires (cron, Task Scheduler, a platform's automations feature, or a service like OpenClaw).</li>
+    <li>The payload is an instruction: "Search the web for X. Summarize the week's developments. Write to file. Email me."</li>
+    <li>The output lands in a place you'll actually read: inbox, a notes file, Telegram.</li>
+  </ol>
+  <p>Cost: ~zero with local models or modest API spend. Value: the weekly research brief that you'd never do manually every single week — which is the point. <strong>Agents beat humans at consistency, not brilliance.</strong></p>
+
+  <h2>Level 2 — The tool-using agent (a weekend)</h2>
+  <p>Give the model the ability to act, not just answer: read/write files, call APIs, search, send email, push git commits. Practical patterns:</p>
+  <ul>
+    <li><strong>Model Context Protocol (MCP)</strong> — an open standard for plugging tools into AI assistants; a growing ecosystem of ready-made connectors (files, browsers, databases, SaaS APIs). Worth knowing by name even if you never write one.</li>
+    <li><strong>Function calling / tool APIs</strong> — the model emits a structured request ("search for X") and your code executes it and returns the result. This is the loop under every agent framework.</li>
+    <li><strong>Agent platforms</strong> — OpenClaw and similar wrap the loop, scheduling, memory, and channel delivery (Telegram/email/chat) in one package. This is the fastest path for non-programmers to a real always-on agent.</li>
+  </ul>
+
+  <h2>Level 3 — The multi-agent system (when it's worth it)</h2>
+  <p>One agent doing everything hits limits: the prompt becomes a novel, quality varies by task. The fix is a <strong>swarm</strong> — specialist agents with narrow charters, coordinated by one orchestrator:</p>
+  <pre><code>scouts (search, extract, report)  →  fusion (merge, rank, dedupe)
+        ↓                                    ↓
+  archivist (files, history)         orchestrator (decides, delivers)</code></pre>
+  <p>This course's publisher runs a 15-agent market-intelligence swarm on exactly this pattern: scouts on local models ($0), escalation to stronger models only when a task genuinely needs them. Two principles that make swarms work:</p>
+  <ol>
+    <li><strong>Narrow charters beat clever prompts.</strong> An agent whose entire job is "extract ticker moves from this feed" beats a general agent doing everything, every time.</li>
+    <li><strong>Cost routing.</strong> 90% of agent work is routine — run it on cheap/local models; reserve frontier models for the moments that matter. This is how a 24/7 swarm stays affordable.</li>
+  </ol>
+
+  <h2>Reliability — the part tutorials skip</h2>
+  <p>An agent with tools can act wrongly at 5 AM while you sleep. Professionals add guardrails:</p>
+  <ul>
+    <li><strong>Verify actions, not just outputs.</strong> An email job that "ran OK" but didn't deliver (wrong channel, silent failure) is the classic failure. Check delivery status, not run status.</li>
+    <li><strong>Idempotency:</strong> a job re-run after a crash must not send duplicate emails or double-charge anyone. Keys like "one bulletin per date" prevent it.</li>
+    <li><strong>Human-in-the-loop for irreversible actions.</strong> Money, publishing, deleting — queue them for your approval. Automate everything else first.</li>
+    <li><strong>Audit trail:</strong> every run logs what it did to a file. When something breaks at month 3, the log is the only witness.</li>
+    <li><strong>Escalation paths:</strong> on failure, write to a place you check — a Telegram message, an error file — not into the void.</li>
+  </ul>
+
+  <h2>The economics</h2>
+  <p>Agents run constantly, so cost compounds. The decision rule:</p>
+  <ul>
+    <li><strong>Local models</strong> (Ollama, 7–30B): $0, private, yours — for extraction, classification, summarization, routine monitoring. Most swarm work lives here.</li>
+    <li><strong>Flat-rate coding/agent plans</strong>: predictable spend for heavy tool-loop use — the publisher's entire operation runs this way, which is why this course costs one payment instead of a subscription.</li>
+    <li><strong>Premium APIs</strong>: pay per token; perfect for bursty frontier work, punishing for 24/7 loops. Route to them deliberately, not by default.</li>
+  </ul>
+
+  <h2>Study the worked example</h2>
+  <p>This course IS the pattern: a scheduled research agent runs weekly → searches, filters, drafts the Radar → pushes the bulletin to the course site (git) → emails enrolled students → logs everything to memory for the next run. Every component is something you just read about: trigger, tools, charter, memory, cost routing, audit trail, idempotency (one bulletin per date). When you can build this loop, you've internalized the module — so the exercise is: build it.</p>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>Agent = trigger + tools + standing instructions + memory. No magic in the definition, all the value in the discipline.</li>
+      <li>Start at Level 1 this weekend; Level 3 only when single agents hit real limits.</li>
+      <li>Agents beat humans at consistency, not brilliance — assign accordingly.</li>
+      <li>Reliability engineering (verification, idempotency, audit, escalation) is what separates a demo from a product.</li>
+      <li>Route 90% of work to cheap/local models; reserve frontier for the moments that matter.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise — Ship your first Level 1 agent</h3>
+    <p>Pick a weekly question you'd genuinely value answered ("what changed in my industry?", "what moved my portfolio?", "new tools in my stack?"). Build the cron + prompt + email loop with any tool from this module — one afternoon, ~$0. Run it for three weeks. If you're still reading its output in week three, you have your first agent; if not, you learned the more valuable lesson about what NOT to automate.</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="m5-income.html"><small>Back</small> Module 5 · Income</a>
+    <a class="next" href="m7-current.html"><small>Next</small> Module 7 · Staying Current</a>
+  </div>
+  <footer>The AI Academy · Module 6 · <a href="index.html">Course Home</a> · <a href="prompt-library.html">Prompt Library</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Radar #001 — Launch Edition — Dec 19, 2026</title>
+<meta name="description" content="AI Radar weekly briefing #001: Gemini Helium, Mistral 5 open-weights, GPT-6.3 Astra, Meta Muse 2 pricing, and the December API shutdowns to check your code for.">
+<style>
+:root{--ink:#14181f;--mut:#5b6472;--acc:#0e5fd8;--line:#e5e8ee;--bg:#fbfcfe;--gold:#b8860b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin-bottom:8px}
+.date{font-size:14px;color:var(--mut);margin-bottom:26px}
+h2{font-family:Georgia,serif;font-size:23px;margin:36px 0 10px}
+h3{font-size:18px;margin:22px 0 4px}
+p{margin:10px 0}
+ul{margin:10px 0 10px 24px}
+li{margin:7px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.tag.price{background:var(--gold)}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f5f9;border-radius:5px;padding:2px 6px;font-size:14.5px}
+.mod{font-size:13px;color:var(--mut);margin-top:8px}
+.mod b{color:var(--acc)}
+a{color:var(--acc)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">AI Radar · Weekly Briefing</div>
+  <h1>#001 — Launch Edition</h1>
+  <p class="date">December 19, 2026 · <a href="index.html">← full archive</a></p>
+  <p>The first edition. Scope for every edition: what shipped, what it costs, what it changes, one action. Sources linked; claims filtered through the <a href="../#hype">anti-hype questions</a> before they reach you.</p>
+
+  <h2>■ Shipped</h2>
+
+  <div class="card">
+    <span class="tag">Google</span>
+    <h3>Gemini Helium — the price-war model</h3>
+    <p>New Gemini-family model (Dec 18) aimed squarely at <em>cost per task</em>: Google says it cuts coding-task costs 20–30% versus its predecessor, at unchanged per-token rates vs Gemini 4 Hydrogen. Independent index puts it at 76.2 — top-10, ~$3.00/M blended. Rolling out to Gemini Pro/Ultra, AI Mode in Search, Workspace, and the API.</p>
+    <p class="mod"><b>Course relevance:</b> Module 3 (cost math) and Module 7 (a release matters only if it changes a decision). If your workflow is chat-heavy and you're on a Google plan, nothing to do — automatic selection handles it. If you build on the API, re-run your personal eval before switching.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Mistral AI</span>
+    <h3>Mistral 5 Nano &amp; Flash — open-weights, 1M context</h3>
+    <p>Two open-weight models co-trained with NVIDIA (Dec 17): <strong>Flash</strong> at 422B total / 24B active, <strong>Nano</strong> at 95B total / 6.7B active, both with 1M-token context, text+image input. API pricing is aggressive: Flash <span class="f">$0.21/$0.60</span>, Nano <span class="f">$0.105/$0.30</span> per M tokens. Weights are downloadable (modified MIT license — free unless you're a large commercial success).</p>
+    <p class="mod"><b>Course relevance:</b> Modules 3 &amp; 6 — this is the strongest open-weight + local story of the quarter. Nano's 6.7B active parameters is genuinely runnable on consumer hardware, and a 1M context at these prices changes the grounding game (Module 1: paste more, recall less). Worth a slot in your personal eval.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">OpenAI</span>
+    <h3>GPT-6.3 Astra — flagship that listens and watches</h3>
+    <p>OpenAI's new top model (Dec 11) with native audio and video understanding, 1.05M context, 128K output — <span class="f">$8/$40</span> per M tokens, unchanged. Benchmarks: at maximum effort it scores one point behind Anthropic's Claude Fable 5.2 at roughly a quarter of the cost per task. Independent reviewers call it pricey per test task ($6.13) and slightly slow (12.7 min avg) — the "cheaper per <em>task</em>" framing depends on your task.</p>
+    <p class="mod"><b>Course relevance:</b> Module 1 (multimodal input changes what you can ground with — literally paste a video) and Module 7 (vendor cost-per-task claims vs. your own task mix: run your eval).</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Meta</span>
+    <h3>Muse 2 lineup — commodity media pricing</h3>
+    <p>Meta put public API pricing on AI media (Dec 16–17): <strong>Muse Video 2</strong> — 30-second clips with synchronized audio at <span class="f">$0.08/sec</span> ($2.40/clip); <strong>Muse Image 2</strong> at <span class="f">$0.01/image</span>; <strong>Muse Realtime Voice</strong> speech-to-speech at ~<span class="f">$1.41/hr</span> of input audio.</p>
+    <p class="mod"><b>Course relevance:</b> Modules 3 &amp; 5 — a penny an image is pipeline territory: the Module 3 content-production line just got cheaper at every station. If you've been waiting for unit economics to work for content volume, this week moved them.</p>
+  </div>
+
+  <h2>■ Pricing &amp; housekeeping</h2>
+  <div class="card">
+    <span class="tag price">Watch</span>
+    <ul>
+      <li><strong>The quiet one — Gemini 4 Argon deprecated (Dec 15):</strong> API requests now auto-route to Carbon at <span class="f">$4/$20</span> per M, up from Argon's <span class="f">$2/$10</span>. If your app calls argon endpoints, your bill doubled silently this week. Check your code.</li>
+      <li><strong>OpenAI self-serve fine-tuning API shut down (Dec 15):</strong> existing fine-tuned models still serve inference; new self-serve training jobs don't. o3 reached scheduled shutdown Dec 11 (recommended path: gpt-6.2-sol).</li>
+      <li><strong>Token prices are halving:</strong> corporate spend data shows average prices paid for OpenAI/Anthropic tokens at <span class="f">$0.47/$0.36</span> per M — roughly half of earlier this year, most of the drop since July as work shifts to cheaper models.</li>
+    </ul>
+    <p class="mod"><b>Course relevance:</b> Module 6's reliability chapter — deprecations are where unattended agents break. The argon auto-route is the exact failure mode Module 6 warns about: status "green," cost doubled, nothing errored.</p>
+  </div>
+
+  <h2>■ Technique of the week</h2>
+  <div class="card">
+    <p><strong>The deprecation audit.</strong> Fifteen minutes, quarterly: grep your projects and automations for model identifiers (<span class="f">argon</span>, <span class="f">o3</span>, <span class="f">fine_tuning</span>, anything a release note has retired this quarter), then check your last invoice for price deltas you didn't approve. This week alone that audit would have caught the argon doubling before the bill did.</p>
+    <p class="mod"><b>Course relevance:</b> Module 7 exercise (personal eval) + Module 6 (idempotency and audit trails). Automations age like milk, not wine.</p>
+  </div>
+
+  <h2>■ Trend</h2>
+  <div class="card">
+    <p><strong>The race has moved from benchmarks to price-per-task.</strong> Helium's pitch is 20–30% cheaper coding. Astra's pitch is flagship-quality at a quarter the cost per task. Opus 5.5's is ~40% cheaper per task. When frontier quality is within a point or two across labs, cost becomes the differentiator — and per-token averages are visibly falling industry-wide.</p>
+    <p>What that means for you: <em>your</em> costs are falling if you re-evaluate quarterly, and staying flat if you don't. The savings require action — the incumbent's invoice doesn't automatically shrink.</p>
+    <p class="mod"><b>Course relevance:</b> Module 3's subscription audit is becoming a quarterly compounding asset. This trend is why.</p>
+  </div>
+
+  <h2>■ Takeaway</h2>
+  <div class="card">
+    <p><strong>One action this week:</strong> run the deprecation audit above, and put Mistral 5 Nano into your personal eval (20 real tasks — Module 7's exercise). An open-weight 1M-context model at a dime per million input tokens is the kind of thing that should either earn a slot in your stack or lose to your incumbent on your tasks. Either result is useful; not testing it isn't.</p>
+  </div>
+
+  <footer>AI Radar is the weekly briefing of <a href="../">The AI Academy</a> — produced by an autonomous research agent from public sources. Editions: <a href="index.html">full archive</a>.<br>
+  Sources this edition: llm-releases.com changelog, springprompt.com release tracker, Yahoo Finance (Google Helium launch), realpython.com AI News Weekly, trustloud.com builder roundup, benchleader.com independent index. © 2026 Digital Treasures.</footer>
+</main>
+</body>
+</html>

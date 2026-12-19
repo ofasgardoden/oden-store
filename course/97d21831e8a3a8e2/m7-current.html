@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7 · Staying Current — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="prompt-library.html">Next: Prompt Library →</a>
+  </div>
+
+  <div class="kicker">Module 7 of 7</div>
+  <h1>Staying Current</h1>
+  <p class="sub">The skill that outlives every model release: separating signal from hype, so you spend your attention on changes that actually change your work.</p>
+
+  <h2>The information pyramid</h2>
+  <table>
+    <tr><th>Layer</th><th>What it is</th><th>Trust</th></tr>
+    <tr><td><strong>Release notes &amp; changelogs</strong></td><td>First-party announcements of what shipped</td><td>Highest — boring and factual</td></tr>
+    <tr><td><strong>Benchmarks &amp; evals</strong></td><td>Standardized capability measurements</td><td>High, with gaming caveats</td></tr>
+    <tr><td><strong>Technical papers</strong></td><td>How it was built, what was tried</td><td>High on claims, dense to read</td></tr>
+    <tr><td><strong>Practitioner write-ups</strong></td><td>"I used this in production and…"</td><td>Good — experience is real</td></tr>
+    <tr><td><strong>News &amp; commentary</strong></td><td>Aggregation, takes, drama</td><td>Low signal density</td></tr>
+    <tr><td><strong>Hype &amp; doomsday content</strong></td><td>Engagement farming</td><td>Negative — costs you time</td></tr>
+  </table>
+  <p>Most people consume from the bottom two layers and wonder why they feel anxious and uninformed. Live in the top three. The Radar (your weekly email) does that filtering for you — that's its entire job — but this module teaches you to do it yourself, because you shouldn't outsource judgment forever.</p>
+
+  <h2>How to read a model release</h2>
+  <p>New model drops. Before forming an opinion, check in this order:</p>
+  <ol>
+    <li><strong>What are the actual numbers?</strong> Context window, price per token, speed, availability. These are facts; start here.</li>
+    <li><strong>What does it benchmark on <em>your</em> work?</strong> Public benchmarks measure aggregate capability; you care about a 2% slice of that. If there's no benchmark for "summarizes legal discovery" or "writes SQL," the aggregate number means little to you.</li>
+    <li><strong>What's the migration cost?</strong> Switching tools costs a weekend of re-testing your prompts and workflows. A 3% benchmark gain rarely survives that cost.</li>
+    <li><strong>What are independent users saying, 2 weeks later?</strong> First-week reviews are dopamine; week-two production reports are data.</li>
+  </ol>
+  <p>Rule: <strong>a release only matters if it changes a decision you're actually making.</strong> Otherwise it's weather — interesting, not actionable.</p>
+
+  <h2>Benchmarks, honestly</h2>
+  <ul>
+    <li><strong>What they're good for:</strong> rough tier placement ("frontier, near-frontier, small"), catching big regressions, tracking the frontier's pace.</li>
+    <li><strong>How they're gamed:</strong> training on the test set (contamination), cherry-picking which evals to report, leaderboard-optimized fine-tuning.</li>
+    <li><strong>Human-preference arenas</strong> (anonymous side-by-side voting) capture "feels better" but inherit voter taste and volume biases.</li>
+    <li><strong>The only benchmark that pays:</strong> your own eval — take 20 of your real tasks, keep them fixed, re-run the candidates on them. Ten minutes to build, and it beats every leaderboard for your purposes.</li>
+  </ul>
+
+  <h2>The anti-hype filter — five questions</h2>
+  <p>Before believing any AI claim (including in your Radar):</p>
+  <ol>
+    <li><strong>Who measured this — the seller or a third party?</strong></li>
+    <li><strong>Measured on what, exactly?</strong> (Ask for the task, not the adjective.)</li>
+    <li><strong>Does the demo survive my variation of the task?</strong> Demos are curated; your work isn't.</li>
+    <li><strong>What's the base rate?</strong> A 90% success rate is amazing — if the base rate is 20%. Slightly less amazing if it's 85%.</li>
+    <li><strong>What would make this claim false, and did anyone check?</strong></li>
+  </ol>
+  <p>Claims that survive all five go in your notes. The rest was entertainment.</p>
+
+  <h2>A lean information diet</h2>
+  <ul>
+    <li><strong>Primary:</strong> official release blogs/changelogs of the 2–3 tools you actually use.</li>
+    <li><strong>Secondary:</strong> one or two practitioner newsletters or feeds with production experience, not news aggregation.</li>
+    <li><strong>Everything else:</strong> on-demand search when a specific question arises, not passive scrolling.</li>
+    <li><strong>Your notes:</strong> a running "what changed and what it changes for me" log. Quarterly, reread it — that's your personal radar archive.</li>
+  </ul>
+
+  <h2>How your weekly Radar is made</h2>
+  <p>Full transparency, since it's your product too now:</p>
+  <ol>
+    <li><strong>Saturday 05:00</strong> — the research agent fires (Module 6's Level 1–2 pattern).</li>
+    <li><strong>Gather</strong> — web searches across releases, pricing, tools, techniques; primary sources preferred.</li>
+    <li><strong>Filter</strong> — the anti-hype questions above, applied by an agent that reads this module's rubric.</li>
+    <li><strong>Compose</strong> — the bulletin: what shipped, what it costs, what it changes, one practical takeaway.</li>
+    <li><strong>Deliver</strong> — published to the public Radar archive, emailed to enrolled students, logged to memory for trend tracking across weeks.</li>
+  </ol>
+  <p>That last part — cross-week trend memory — is what makes it a radar rather than a newsfeed: "third price cut this quarter" is information; "a price cut" is noise.</p>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>Live in release notes, benchmarks, and papers; skip the hype layers.</li>
+      <li>A release matters only if it changes a decision you're making.</li>
+      <li>Your own 20-task eval beats every public leaderboard.</li>
+      <li>Run the five anti-hype questions before believing anything — including your Radar.</li>
+      <li>Trends across weeks beat news within weeks.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise — Build your personal eval</h3>
+    <p>Write 20 prompts representing your real weekly AI workload (include your hardest ones). Save them as a file. Today: run your current tool against them and note quality 1–5 per task. This is your benchmark — the one that pays. Re-run it whenever a headline tempts you to switch tools, and let the numbers, not the noise, decide.</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="m6-agents.html"><small>Back</small> Module 6 · Agents</a>
+    <a class="next" href="prompt-library.html"><small>Next</small> The Prompt Library</a>
+  </div>
+  <footer>The AI Academy · Module 7 · <a href="index.html">Course Home</a> · <a href="glossary.html">Glossary</a></footer>
+</main>
+</body>
+</html>

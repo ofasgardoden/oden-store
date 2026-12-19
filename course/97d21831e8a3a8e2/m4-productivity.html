@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 · AI Productivity Systems — The AI Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="topnav">
+    <a href="index.html">🏠 Course Home</a>
+    <a href="m5-income.html">Next: Income →</a>
+  </div>
+
+  <div class="kicker">Module 4 of 7</div>
+  <h1>AI Productivity Systems</h1>
+  <p class="sub">Five complete workflows, as templates. The principle underneath all of them: <strong>AI drafts, you decide.</strong> Never swap the order.</p>
+
+  <h2>Workflow 1 — Research brief</h2>
+  <p>The mistake: asking an AI "what's the state of X?" and citing the answer. The system:</p>
+  <ol>
+    <li><strong>Scope</strong> — "I'm deciding [decision]. Research [topic]. Ask me 3 questions first if anything's ambiguous."</li>
+    <li><strong>Collect</strong> — search-enabled tool or your own sources; paste the raw material in (grounding, Module 1).</li>
+    <li><strong>Synthesize</strong> — "From ONLY the following sources: key findings, disagreements between sources, what's unknown. Markdown table: Finding | Source | Confidence."</li>
+    <li><strong>Stress-test</strong> — "Which finding, if wrong, changes my decision most? What would falsify it?"</li>
+    <li><strong>Decide</strong> — you. The AI's job ended at the decision boundary.</li>
+  </ol>
+  <p>The output you keep isn't the prose — it's the table with sources and confidence, reusable next week when the landscape moves.</p>
+
+  <h2>Workflow 2 — Writing production line</h2>
+  <p>Separate the jobs; never ask one prompt to do all five:</p>
+  <table>
+    <tr><th>Station</th><th>Prompt pattern</th><th>Your role</th></tr>
+    <tr><td>Outline</td><td>"Outline for [audience] with a one-line promise per section."</td><td>Pick/cut sections</td></tr>
+    <tr><td>Draft</td><td>"Draft section 2 only. Match this voice: (examples)."</td><td>Feed material, notes</td></tr>
+    <tr><td>Developmental edit</td><td>"Attack structure: where does the argument sag?"</td><td>Agree/disagree</td></tr>
+    <tr><td>Line edit</td><td>"Cut 20%. No new ideas."</td><td>Spot-check</td></tr>
+    <tr><td>Final proof</td><td>"Read as a hostile copy editor. List every error."</td><td>Verify claims &amp; names</td></tr>
+  </table>
+  <p>Writers who adopt just the "cut 20%, no new ideas" pass report it's the highest ROI single prompt in their stack.</p>
+
+  <h2>Workflow 3 — Data interrogation</h2>
+  <ol>
+    <li>Paste the data (or attach the file in tools that support it) with the schema explained.</li>
+    <li>"Profile this data: rows, date range, anomalies, suspicious values."</li>
+    <li>"List 5 hypotheses worth testing, ranked by likely insight."</li>
+    <li>"Test hypothesis 1. Show your reasoning and the numbers you used."</li>
+    <li>Spot-check one computed number by hand. If it's right, trust the rest proportionally. If it's wrong, everything gets re-verified.</li>
+  </ol>
+  <p>Step 5 is the professional's tell. The cost of checking one number is seconds; the cost of not checking is a decision built on arithmetic that never happened.</p>
+
+  <h2>Workflow 4 — Learning engine</h2>
+  <ul>
+    <li><strong>Explain</strong> — "Explain X at three levels: smart 12-year-old, college student, practitioner. Note where they diverge."</li>
+    <li><strong>Quiz</strong> — "10 questions on X, escalating difficulty. Wait for my answer before revealing yours."</li>
+    <li><strong>Probe gaps</strong> — "Based on my answers, what did I get wrong and what misconception does it reveal?"</li>
+    <li><strong>Spaced loop</strong> — keep a "confusions" list; ask the AI to re-quiz you on old confusions with new phrasings. The AI never tires of this; a human tutor would.</li>
+  </ul>
+
+  <h2>Workflow 5 — Triage and follow-through</h2>
+  <ol>
+    <li><strong>Inbox/meetings dump → structured</strong> — "Extract: decisions made, action items (owner + deadline), open questions. Table format."</li>
+    <li><strong>Draft triage</strong> — "Draft replies to items 2 and 4. Item 6 needs care — write it with the sensitivity of bad news to a client."</li>
+    <li><strong>The daily five</strong> — "Given this week's goals (below), which 5 of these 20 tasks actually move them? Kill the rest."</li>
+  </ol>
+  <p>The last one is quiet productivity gold: the AI's most valuable output is often <em>telling you what not to do</em>.</p>
+
+  <h2>The system that holds the five together</h2>
+  <p>Keep a <strong>context block</strong> — a short document with your role, projects, voice, constraints, current goals — that you paste at the top of any fresh session. It converts every new chat from a cold start into a warm one. Update it monthly. Combine with the Prompt Library and the five workflows above and you have a personal operating system, not a chat habit.</p>
+
+  <div class="takeaways">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>AI drafts, you decide — the order is the whole system.</li>
+      <li>Research outputs are tables with sources, not prose.</li>
+      <li>Writing is five stations; "cut 20%, no new ideas" is the killer prompt.</li>
+      <li>Spot-check one computed number by hand; trust scales from there.</li>
+      <li>A maintained context block turns every session warm.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise — Ship one workflow</h3>
+    <p>Pick the one workflow above that touches your most frequent weekly task. Run it for real this week, end to end, including the verification step. Note the time delta vs. your old way. If it didn't save time, write down which station failed — that diagnosis is worth more than the template.</p>
+  </div>
+
+  <div class="pager">
+    <a class="prev" href="m3-tools.html"><small>Back</small> Module 3 · Tools</a>
+    <a class="next" href="m5-income.html"><small>Next</small> Module 5 · AI for Income</a>
+  </div>
+  <footer>The AI Academy · Module 4 · <a href="index.html">Course Home</a> · <a href="prompt-library.html">Prompt Library</a></footer>
+</main>
+</body>
+</html>
