@@ -121,6 +121,13 @@ a{color:var(--acc)}
     <strong>Refund promise:</strong> if it's not worth 10× the price after working through two modules, email within 30 days for a full refund.</p>
   </div>
 
+  <div class="card" id="owner-access" style="display:none;text-align:center;border-color:#b8860b;background:#fdfaf3">
+    <h2 style="color:#b8860b">Keyholder Access</h2>
+    <p class="note" style="margin:6px 0">Owner test mode — full product preview, no checkout.</p>
+    <a class="btn" href="../course/97d21831e8a3a8e2/" style="background:#b8860b;box-shadow:0 2px 10px rgba(184,134,11,.25)">Open the full Academy →</a>
+    <p class="note" style="margin:4px 0 0">All 7 modules · Prompt Library · Glossary</p>
+  </div>
+
   <div class="card faq">
     <h2>FAQ</h2>
     <dl>
@@ -143,5 +150,21 @@ a{color:var(--acc)}
   Questions: ofasgardoden@gmail.com · <a href="radar/">Radar archive</a> · <a href="../">Store</a><br>
   © 2026. The course content updates continuously; the version you access is always current.</footer>
 </main>
+<script>
+(function(){
+  var TOKEN = "f4132805c525507f369a8e06";
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.get("owner") === TOKEN) { try { localStorage.setItem("academyOwner", "1"); } catch(e){} }
+    var on = false;
+    try { on = localStorage.getItem("academyOwner") === "1"; } catch(e){}
+    if (p.get("owner") === TOKEN) { on = true; }
+    if (on) {
+      var el = document.getElementById("owner-access");
+      if (el) { el.style.display = "block"; }
+    }
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
