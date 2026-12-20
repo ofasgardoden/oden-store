@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The AI Academy logo">
+  <rect width="512" height="512" rx="112" fill="#14181f"/>
+  <!-- radar arcs emanating from the apex -->
+  <path d="M 274 122 A 70 70 0 0 1 319 160" fill="none" stroke="#b8860b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 282 93 A 100 100 0 0 1 347 148" fill="none" stroke="#b8860b" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="332" cy="100" r="9" fill="#b8860b"/>
+  <!-- the A: two legs -->
+  <path d="M 256 190 L 152 400" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 256 190 L 360 400" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+  <!-- gold signal-wave crossbar -->
+  <path d="M 185 312 Q 256 280 327 312" fill="none" stroke="#b8860b" stroke-width="24" stroke-linecap="round"/>
+</svg>
