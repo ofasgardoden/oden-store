@@ -1,0 +1,47 @@
+/* The AI Academy — course audio player styles (2026-12-21) */
+.listen-pill{display:inline-flex;align-items:center;gap:7px;background:#eef4ff;border:1px solid #c9dcfb;color:var(--acc);font-weight:600;font-size:14.5px;border-radius:999px;padding:9px 18px;margin:0 0 20px;cursor:pointer;user-select:none;-webkit-user-select:none;font-family:inherit}
+.listen-pill:hover{border-color:var(--acc);background:#e3edff}
+.listen-pill .dur{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.listen-pill.unavailable{background:#f3f5f9;border-color:var(--line);color:var(--mut);cursor:default}
+
+.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(251,252,254,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(20,24,31,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pl-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.pl-mid{flex:1;min-width:0}
+.pl-toprow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.pl-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-time{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-track{position:relative;height:20px;cursor:pointer;touch-action:none}
+.pl-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);background:#dfe5ee;border-radius:2px}
+.pl-fill{position:absolute;left:0;top:50%;height:4px;transform:translateY(-50%);background:var(--acc);border-radius:2px;width:0;max-width:100%}
+.pl-fill::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--acc);transform:translateY(-50%);box-shadow:0 1px 4px rgba(14,95,216,.4)}
+
+.pl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;padding:0}
+.pl-btn:hover{border-color:var(--acc);color:var(--acc)}
+.pl-play{background:var(--acc);border-color:var(--acc);color:#fff;font-size:17px}
+.pl-play:hover{background:#0a52c2;color:#fff}
+.pl-skip{font-size:11px;font-weight:700;letter-spacing:.02em}
+.pl-speed{width:auto;min-width:44px;border-radius:999px;padding:0 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pl-dl{text-decoration:none}
+.pl-close{border:none;background:none;color:var(--mut);width:28px;height:28px;font-size:14px}
+.pl-close:hover{color:var(--ink);border:none;background:none}
+
+.pl-upnext{max-width:760px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;background:#f2f7ff;border:1px solid #cfdefc;border-radius:10px;padding:8px 12px;font-size:13px}
+.pl-upnext .pl-un-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-upnext .pl-un-text b{color:var(--acc)}
+.pl-un-cancel,.pl-un-now{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
+.pl-un-now{background:var(--acc);border-color:var(--acc);color:#fff}
+.pl-un-cancel:hover{border-color:var(--acc)}
+.pl-un-now:hover{background:#0a52c2}
+
+body.has-player main{padding-bottom:140px}
+
+@media (max-width:600px){
+  .pl-inner{gap:7px}
+  .pl-btn{width:34px;height:34px;font-size:13px}
+  .pl-play{font-size:15px}
+  .pl-toprow{margin-bottom:2px}
+  .pl-title{display:none}
+  .pl-dl{display:none}
+  .pl-speed{min-width:40px;padding:0 8px}
+  body.has-player main{padding-bottom:120px}
+}
