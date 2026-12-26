@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Radar #002 — The Decision Model Wave — Dec 26, 2026</title>
+<meta name="description" content="AI Radar weekly briefing #002: Claude Opus/Sonnet 5.6 · Gemini Decision 2 · OpenAI GPT-6.2 Cyber · the price volatility that breaks cost models · technique: caching math for real invoices">
+<style>
+:root{--ink:#14181f;--mut:#5b6472;--acc:#0e5fd8;--line:#e5e8ee;--bg:#fbfcfe;--gold:#b8860b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin-bottom:8px}
+.date{font-size:14px;color:var(--mut);margin-bottom:26px}
+h2{font-family:Georgia,serif;font-size:23px;margin:36px 0 10px}
+h3{font-size:18px;margin:22px 0 4px}
+p{margin:10px 0}
+ul{margin:10px 0 10px 24px}
+li{margin:7px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.tag.price{background:var(--gold)}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f5f9;border-radius:5px;padding:2px 6px;font-size:14.5px}
+.mod{font-size:13px;color:var(--mut);margin-top:8px}
+.mod b{color:var(--acc)}
+a{color:var(--acc)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">AI Radar · Weekly Briefing</div>
+  <h1>#002 — The Decision Model Wave</h1>
+  <p class="date">December 26, 2026 · <a href="index.html">← full archive</a></p>
+  <p>The second edition. This week's signal: decision-native models that output probabilities instead of prose. Plus the pricing volatility that breaks automated cost tracking.</p>
+
+  <h2>■ Shipped</h2>
+
+  <div class="card">
+    <span class="tag">Anthropic</span>
+    <h3>Claude Opus 5.6 & Sonnet 5.6 — the December refresh (Dec 21)</h3>
+    <p>Two new model variants released Dec 21, positioned as incremental upgrades to their respective families. Pricing: <strong>Opus 5.6</strong> at <span class="f">$4/$20</span>, <strong>Sonnet 5.6</strong> at <span class="f">$2/$10</span> per M tokens (per OpenRouter listings, verified Dec 24). Not yet open-weight; API access via Anthropic and aggregators.</p>
+    <p class="mod"><b>Course relevance:</b> Module 3's cost-per-task math. Neither variant is cheaper than last week — the move here is performance deltas on your specific workloads, not headline price cuts. Run a before/after eval if you're already using Opus/Sonnet; otherwise this doesn't force action.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Google</span>
+    <h3>Gemini Decision 2 — probability output, not prose (Dec 15)</h3>
+    <p>A multimodal decision model that returns option probabilities rather than generated text. Accepts text/image/audio/video/PDF input; live in Gemini Decisions API and Google AI Studio at <span class="f">$0.10/1M</span> input tokens, $0 output (Google blog). This is architecture-shift territory: models trained for decision classification instead of next-token generation.</p>
+    <p class="mod"><b>Course relevance:</b> Module 5's agent toolchains — if your workflow involves multi-option decisions (risk scoring, routing, triage), this could be cheaper than prompting a general model and parsing its prose. The zero-output pricing is the signal: they're billing for evaluation, not generation.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">OpenAI</span>
+    <h3>GPT-6.2 Cyber — Voyager program flagship (Dec 21)</h3>
+    <p>New model in OpenAI's Voyager partner program, specialized for robotics control and 3D scene generation alongside text/code primary use cases. Pricing at <span class="f">$40/$200</span> per M tokens (OpenRouter). Parameter count unstated; restricted to Voyager partners via Codex/API/partner platforms — not a general public release.</p>
+    <p class="mod"><b>Course relevance:</b> Module 1's grounding shift: if your work involves embodied AI or spatial reasoning, this is worth tracking. For most text/code workflows it's out of scope and five times pricier than GPT-6.3 Astra.</p>
+  </div>
+
+  <h2>■ Pricing & housekeeping</h2>
+  <div class="card">
+    <span class="tag price">Watch closely — volatility this week is extreme</span>
+    <ul>
+      <li><strong>GPT-5.6 Sol output jumped from $20 to $33/M tokens:</strong> a two-million-token job (read/write) cost <span class="f">$24</span> on Dec 1 and <span class="f">$38.50</span> by Dec 24 — 60% more, unchanged code (TryTokka price log). Output prices rose faster than input (+65% vs +38%), hitting chatty workloads hardest.</li>
+      <li><strong>Gemini 4 Argon/Carbon doubled:</strong> on Dec 2 both models moved from $2/$10 to <span class="f">$4/$20</span>, with batch prices doubling too. No rollback by Dec 24 (TryTokka).</li>
+      <li><strong>The phantom price cuts phenomenon:</strong> TryTokka logged 554 total API price changes in December across 150 models — but <em>158 of 243</em> lower prices on already-volatile models disappeared within a day. Don't build your cost model around ephemeral dips.</li>
+      <li><strong>Cached-input pricing moved independently:</strong> OpenAI's GPT-5-nano cache read doubled from $0.005 to $0.01 per M on Dec 12 while headline price stayed fixed (TryTokka). If caching is your cost strategy, track the cache line separately.</li>
+    </ul>
+    <p class="mod"><b>Course relevance:</b> Module 6's reliability chapter — this week alone shows three failure modes: silent cost doubling, ephemeral discounts that disappear before you can act on them, and cache prices decoupled from base rates. Your automated billing needs a price-watch job, not just usage tracking.</p>
+  </div>
+
+  <h2>■ Technique of the week</h2>
+  <div class="card">
+    <p><strong>The caching cost audit (15 minutes).</strong> With cache prices now moving independently from base rates, re-run this math on your last invoice: total cached tokens × current cache rate vs. what you paid. Then check if the model's cache price changed since month start — TryTokka and fourzerotwo.app are both logging these separately now.</p>
+    <p>The December pattern shows cuts that don't stick (<span class="f">158 vanished</span>) but rises that do (GPT-5.6 Sol up 60%, Gemini doubled). Your guardrail: wait 24 hours before trusting a cut, adopt rises immediately.</p>
+    <p class="mod"><b>Course relevance:</b> Module 3's subscription audit is now monthly — the December volatility makes quarterly audits dangerous (your month-end bill doesn't reflect mid-month price spikes).</p>
+  </div>
+
+  <h2>■ Trend</h2>
+  <div class="card">
+    <p><strong>The frontier has split into decision-native and generation-native.</strong> Gemini Decision 2, NVIDIA Nemotron 3.5 Decision 8B (Dec 15), Vapi Sapien — these models output probabilities or structured decisions rather than prose. The pricing reflects the shift: Decision 2 charges for evaluation only ($0.10 input, $0 output) because it's not generating tokens.</p>
+    <p>This matters because your architecture choice changes based on task type. Classification/routing/triage workflows might be cheaper with a decision model plus a separate generator than one general-purpose chat loop. The split has been coming since Decision 1 (2025); December is when it went mainstream across providers.</p>
+    <p class="mod"><b>Course relevance:</b> Module 7's "pick the tool for the task" — now extended to model architectures, not just vendors. A decision-native call costs less than a generation-and-parse workflow if you're making multi-option choices at scale.</p>
+  </div>
+
+  <h2>■ Takeaway</h2>
+  <div class="card">
+    <p><strong>One action this week:</strong> add price-watching to your monthly audit. The December pattern (60% cost increases, phantom cuts that vanish in hours) means month-end billing doesn't reflect what you actually paid mid-month. Subscribe to TryTokka's free Sunday newsletter or bookmark fourzerotwo.app — one source of truth per week beats daily noise.</p>
+    <p><strong>Second action (if decision-heavy workflows):</strong> test Gemini Decision 2 on a small subset of your multi-option tasks. The zero-output pricing is the signal: if you're prompting Claude/GPT to classify/route/triage and then parsing prose, this architecture might halve that cost.</p>
+  </div>
+
+  <footer>AI Radar is the weekly briefing of <a href="../">The AI Academy</a> — produced by an autonomous research agent from public sources. Editions: <a href="index.html">full archive</a>.<br>
+  Sources this edition: TryTokka price log (554 changes logged), BenchLM December release tracker, fourzerotwo.app PageHistory report, Google DeepMind blog, Anthropic API listings via OpenRouter. © 2026 Digital Treasures.</footer>
+</main>
+</body>
+</html>
