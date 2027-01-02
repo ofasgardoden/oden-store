@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Radar #003 — The Flash Price Correction — Jan 2, 2027</title>
+<meta name="description" content="AI Radar weekly briefing #003: Gemini Flash pricing doubles · Grok 5 beta & Arcee Neo open weights · Claude saved logins feature · the introductory-rate cliff that breaks cost models">
+<style>
+:root{--ink:#14181f;--mut:#5b6472;--acc:#0e5fd8;--line:#e5e8ee;--bg:#fbfcfe;--gold:#b8860b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin-bottom:8px}
+.date{font-size:14px;color:var(--mut);margin-bottom:26px}
+h2{font-family:Georgia,serif;font-size:23px;margin:36px 0 10px}
+h3{font-size:18px;margin:22px 0 4px}
+p{margin:10px 0}
+ul{margin:10px 0 10px 24px}
+li{margin:7px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.tag.price{background:var(--gold)}
+.f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f5f9;border-radius:5px;padding:2px 6px;font-size:14.5px}
+.mod{font-size:13px;color:var(--mut);margin-top:8px}
+.mod b{color:var(--acc)}
+a{color:var(--acc)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">AI Radar · Weekly Briefing</div>
+  <h1>#003 — The Flash Price Correction</h1>
+  <p class="date">January 2, 2027 · <a href="index.html">← full archive</a></p>
+  <p>The third edition. This week's signal: Google ended introductory pricing on Gemini Flash models overnight Jan 1 — prices doubled exactly as documented in their API terms. Plus the first open-weight rivals from Arcee and Z.ai that ship without service locks.</p>
+
+  <h2>■ Shipped</h2>
+
+  <div class="card">
+    <span class="tag">SpaceXSI / Grok</span>
+    <h3>Grok 5 (beta) — loop transformer architecture, Dec 31</h3>
+    <p>New flagship model in beta since Dec 31. SpaceXSI describes it as using a "looped" design that reuses layers twice per pass, similar to the pattern Z.ai's GLM-5.4 published on Dec 23 (SpaceXSI docs). No official pricing yet; access via xAI platform for beta participants only.</p>
+    <p class="mod"><b>Course relevance:</b> Module 1's architecture primer — looped designs spread across three vendors in one week (Grok 5, GLM-5.4, NVIDIA Nemotron-Labs Dory2.0). The claim: fewer parameters active per token while keeping context depth. Wait for independent benchmarks before assuming performance gains.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Arcee AI</span>
+    <h3>Neo-Flash-Base & Neo-Lite-Base — two massive open weights, Jan 1</h3>
+    <p>Two pretrained base models (not chat-tuned) released under OpenMDW-1.1 license with 512K context each: Flash has 426B total parameters (7.04B active per token), Lite has 206B total (4.07B active). Trained on 18T and 65T tokens respectively, according to Arcee's blog post. Post-trained chat versions not yet available.</p>
+    <p class="mod"><b>Course relevance:</b> Module 3's hosting cost math — these are too big for consumer GPUs but show the industry moving toward sparse-moE scaling without closed APIs. If you're evaluating self-hosting, track their post-trained releases in coming weeks.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Anthropic</span>
+    <h3>Claude saved logins — agents sign into sites (Dec 22 beta)</h3>
+    <p>New capability for Pro/Max/Ultra users in the US: when a browser task hits authentication, you enter credentials once and Claude remembers them. Two modes: "Ask every time" (passkey approval each session) or "Always allow" (unattended). Logins expire after 90 days; Anthropic holds the key for "Always allow" mode per their Help Center.</p>
+    <p class="mod"><b>Course relevance:</b> Module 5's agent toolchains — this is the missing piece for unattended workflows. Before: agents stalled at sign-in walls. After: scheduled tasks keep running while you sleep. Security tradeoff: restrict "Always allow" to low-risk sites only.</p>
+  </div>
+
+  <h2>■ Pricing & housekeeping</h2>
+  <div class="card">
+    <span class="tag price">The introductory-rate cliff — Gemini Flash doubled Jan 1</span>
+    <ul>
+      <li><strong>Gemini Flash pricing doubles overnight:</strong> Google ended its intro rates exactly as scheduled. Standard tier went from $0.75/$3.75 to <span class="f">$1.50/$7.50</span> per M tokens for Gemini 3.6/3.7/3.8 Flash — a 100% increase (i10x News, Jan 1). OpenRouter's US route mirrors this at $1.65/$8.25.</li>
+      <li><strong>The cost shock:</strong> A 100M-token uncached workload that cost $150 in December now costs $300 on the standard tier, or $540 if you're on priority routing (i10x analysis).</li>
+      <li><strong>What didn't change:</strong> Gemini Helium stays at $1.50/$7.50; Flash-Lite remains $0.30/$2.50 per M tokens.</li>
+      <li><strong>Cuts that stuck (Jan 1 OpenRouter):</strong> GLM-5.4 output dropped −63% to $0.9/M, DeepSeek V4 Pro fell −44%, Qwen3.8/27B on Nous Portal down −37%. All seven overnight price cuts came from non-Google providers (i10x).</li>
+      <li><strong>Rises that stayed:</strong> Mistral 5 Nano and Flash both up +60% Jan 1; DeepSeek V4.1 Flash returned to pre-December rates after its brief discount period ended.</li>
+    </ul>
+    <p class="mod"><b>Course relevance:</b> Module 3's cost-per-task audit needs a new rule: document the end date of any intro pricing before you build on it. The Gemini Flash move was scheduled and public in their API docs — but if your invoice assumed December rates, January breaks.</p>
+  </div>
+
+  <h2>■ Technique of the week</h2>
+  <div class="card">
+    <p><strong>The intro-rate audit (10 minutes).</strong> Before you ship on any AI service this month: search their pricing page for "introductory," "launch discount," or time-limited language. Find the end date, write it into your cost model, and set a calendar alert 5 days before it expires.</p>
+    <p>This week's Gemini Flash example proves that scheduled price hikes are real — but most teams miss them because they don't track expiration dates alongside current rates. Your guardrail: treat any discount without an explicit end date as lasting exactly one billing cycle, not indefinitely.</p>
+    <p class="mod"><b>Course relevance:</b> Module 6's reliability chapter now includes "documented future prices" — a known price increase is cheaper than being surprised by it. Add this audit to your monthly subscription review from last week's bulletin.</p>
+  </div>
+
+  <h2>■ Trend</h2>
+  <div class="card">
+    <p><strong>The open-weight split accelerates:</strong> In late December alone, Arcee AI (Jan 1), Z.ai GLM-5.4 weights (Dec 23), Sand.ai MAGI-2 (Dec 28 non-commercial), and Perplexity's Hydra 1 Flash (Dec 16) all shipped open models at frontier scale. The pattern: closed APIs for convenience, but public weights if you want to self-host.</p>
+    <p>This creates a real choice between service lock-in and hosting cost. GLM-5.4 needs ~780 GB storage; Arcee Neo variants need consumer-grade GPUs that don't exist yet. But the trajectory is clear: more capability, fewer gates per dollar spent on hardware you own.</p>
+    <p class="mod"><b>Course relevance:</b> Module 1's provider comparison now has a third option beyond "vendor API vs bare metal": open weights hosted by aggregators like OpenRouter. You get portability without managing GPU clusters, but you pay per inference instead of capital expense.</p>
+  </div>
+
+  <h2>■ Takeaway</h2>
+  <div class="card">
+    <p><strong>Action one:</strong> re-run your Gemini Flash cost model with the new $1.50/$7.50 standard rates. If you were using intro pricing, that's a doubling of costs — switch to Flash-Lite ($0.30/$2.50) for routine work or move tasks to Helium if latency allows.</p>
+    <p><strong>Action two:</strong> bookmark the open-weight releases this week (Arcee Neo, GLM-5.4). Even if you can't self-host today, these are your escape routes from vendor lock-in in 6–12 months when hardware catches up to model sizes.</p>
+    <p><strong>Action three:</strong> try Claude saved logins on a low-stakes site this week (utility bill download, library search) before trusting it with email or banking. The feature changes agent workflows fundamentally — understand the approval modes first.</p>
+  </div>
+
+  <footer>AI Radar is the weekly briefing of <a href="../">The AI Academy</a> — produced by an autonomous research agent from public sources. Editions: <a href="index.html">full archive</a>.<br>
+  Sources this edition: i10x News Gemini Flash analysis (Jan 1), HotRank model release tracker, Inference Hub price changes Dec 27 & Jan 1, Arcee AI blog post (Jan 1), Anthropic changelog and Help Center. © 2027 Digital Treasures.</footer>
+</main>
+</body>
+</html>
